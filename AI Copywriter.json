@@ -1,0 +1,1310 @@
+{
+  "name": "AI Copywriter",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Ad Campaign Idea",
+        "formDescription": "Submit Ad Campaign Idea",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Product Name",
+              "placeholder": "Enter Product name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Product Details",
+              "placeholder": "Details of the product",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Target Audience",
+              "placeholder": "Who is the target audience?",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Offer/CTA",
+              "placeholder": "Any special offers?",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Campaign Goal",
+              "placeholder": "what do we want to achieve?",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Product Image",
+              "placeholder": "Enter Product Image URL"
+            },
+            {
+              "fieldLabel": "Product Website",
+              "placeholder": "https://client_website",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "buttonLabel": "Turn In Campaign Idea",
+          "respondWithOptions": {
+            "values": {
+              "formSubmittedText": "Your Idea has been sent for Copy Generation"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        -2432,
+        -448
+      ],
+      "id": "6cdf2ede-2265-479f-960a-441767406604",
+      "name": "On form submission",
+      "webhookId": "813a86e2-ba47-4a35-8f0a-634e8374fef9"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appnxKRoswRmASLW7",
+          "mode": "list",
+          "cachedResultName": "n8n workflow",
+          "cachedResultUrl": "https://airtable.com/appnxKRoswRmASLW7"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl0pEe95PsmyolGq",
+          "mode": "list",
+          "cachedResultName": "Ad Campaign",
+          "cachedResultUrl": "https://airtable.com/appnxKRoswRmASLW7/tbl0pEe95PsmyolGq"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Product Name": "={{ $json['Product Name'] }}",
+            "Product Description": "={{ $json['Product Details'] }}",
+            "Target Audience": "={{ $json['Target Audience'] }}",
+            "Offer/CTA": "={{ $json['Offer/CTA'] }}",
+            "Campaign Goal": "={{ $json['Campaign Goal'] }}",
+            "Product Image": "={{ $json['Product Image'] }}",
+            "Status": "Pending AI",
+            "Product Website": "={{ $json['Product Website'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Product Name",
+              "displayName": "Product Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Product Description",
+              "displayName": "Product Description",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Target Audience",
+              "displayName": "Target Audience",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Offer/CTA",
+              "displayName": "Offer/CTA",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Campaign Goal",
+              "displayName": "Campaign Goal",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Product Image",
+              "displayName": "Product Image",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Product Website",
+              "displayName": "Product Website",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Pending AI",
+                  "value": "Pending AI"
+                },
+                {
+                  "name": "Done",
+                  "value": "Done"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Created",
+              "displayName": "Created",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -2224,
+        -512
+      ],
+      "id": "a1d434af-9538-4b30-b09f-8aaa69b1ea58",
+      "name": "Create a record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "kTXbO9ygonc6jJhK",
+          "name": "Airtable Personal Access Token account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an expert ad copywriter.  \n\nWrite 3 different variations of ad copy for a product.  \n\nProduct Name: {{ $json.fields['Product Name'] }}  \nProduct Description: {{ $json.fields['Product Description'] }}\nTarget Audience: {{ $json.fields['Target Audience'] }}\nOffer/CTA: {{ $json.fields['Offer/CTA'] }}\nGoal:  {{ $json.fields['Campaign Goal'] }}\n\nEach variation should: \n- Be under 250 characters \n- Include a hook \n- End with a strong call to action - Use a persuasive and engaging tone   \n\n---\nDo not list but only seperate by paragraphs then write out the 3 outputs",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        -2016,
+        -464
+      ],
+      "id": "38ec8b0b-4359-444c-8245-7b14540c56be",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": "z-ai/glm-4.5-air:free",
+        "options": {
+          "temperature": 0.7
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -1984,
+        -240
+      ],
+      "id": "649e165c-23ca-4f1a-8221-3df5af4ac6f2",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "LAKIJsZpTSA6cZzG",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "    return [{ json: { splitData: $input.first().json.text.split('\\n\\n') } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1568,
+        -496
+      ],
+      "id": "237bb19c-71b7-4efb-848f-5192dd4c2036",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appnxKRoswRmASLW7",
+          "mode": "list",
+          "cachedResultName": "n8n workflow",
+          "cachedResultUrl": "https://airtable.com/appnxKRoswRmASLW7"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblbbimvKjCZxKv7i",
+          "mode": "list",
+          "cachedResultName": "Generated Ad",
+          "cachedResultUrl": "https://airtable.com/appnxKRoswRmASLW7/tblbbimvKjCZxKv7i"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Product Name": "={{ $('Create a record').item.json.fields['Product Name'] }}",
+            "Target Audience": "={{ $('Create a record').item.json.fields['Target Audience'] }}",
+            "Copy A": "={{ $json.splitData[0] }}",
+            "Campaign Goal": "={{ $('Create a record').item.json.fields['Campaign Goal'] }}",
+            "Copy B": "={{ $json.splitData[1] }}",
+            "Copy C": "={{ $json.splitData[2] }}",
+            "Product Image": "={{ $('Create a record').item.json.fields['Product Image'] }}",
+            "Status": "In Progress"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Product Name",
+              "displayName": "Product Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Target Audience",
+              "displayName": "Target Audience",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Campaign Goal",
+              "displayName": "Campaign Goal",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Copy A",
+              "displayName": "Copy A",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Copy B",
+              "displayName": "Copy B",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Copy C",
+              "displayName": "Copy C",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Product Image",
+              "displayName": "Product Image",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Approved",
+                  "value": "Approved"
+                },
+                {
+                  "name": "Rejected",
+                  "value": "Rejected"
+                },
+                {
+                  "name": "In Progress",
+                  "value": "In Progress"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -1248,
+        -640
+      ],
+      "id": "6cea7edb-9951-4de6-9d1f-2e5fb164cc6d",
+      "name": "Create a record1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "kTXbO9ygonc6jJhK",
+          "name": "Airtable Personal Access Token account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "base": {
+          "__rl": true,
+          "value": "appnxKRoswRmASLW7",
+          "mode": "list",
+          "cachedResultName": "n8n workflow",
+          "cachedResultUrl": "https://airtable.com/appnxKRoswRmASLW7"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl0pEe95PsmyolGq",
+          "mode": "list",
+          "cachedResultName": "Ad Campaign",
+          "cachedResultUrl": "https://airtable.com/appnxKRoswRmASLW7/tbl0pEe95PsmyolGq"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Create a record').item.json.id }}",
+            "Status": "Done"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Product Name",
+              "displayName": "Product Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Product Description",
+              "displayName": "Product Description",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Target Audience",
+              "displayName": "Target Audience",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Offer/CTA",
+              "displayName": "Offer/CTA",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Campaign Goal",
+              "displayName": "Campaign Goal",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Product Image",
+              "displayName": "Product Image",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Pending AI",
+                  "value": "Pending AI"
+                },
+                {
+                  "name": "Done",
+                  "value": "Done"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Created",
+              "displayName": "Created",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -1376,
+        -288
+      ],
+      "id": "b977fa90-538c-4629-b4b5-72a251496047",
+      "name": "Create or update a record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "kTXbO9ygonc6jJhK",
+          "name": "Airtable Personal Access Token account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "cartoonwise.solomon81@gmail.com",
+        "subject": "Ad Copy Generated",
+        "message": "<p>Hi <strong>Team</strong>,\n\n</p>  <p>The ad copy for our latest campaign has been successfully generated. It has been posted to our review channels for your input.</p>  <p>Please review the variations and update the campaign status to <em>Approved</em> or <em>Rejected</em> in Airtables (or use the approval buttons in Slack/Teams) so we can proceed to publishing.</p>  <p>Thanks for helping keep the campaign on schedule — your prompt review is appreciated.</p>  <p>Best regards,<br> <strong>Ad Campaign Manager</strong><br> <span style=\"font-size:13px; color:#666;\">Manager • Ad Co</span></p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -832,
+        -640
+      ],
+      "id": "e53af284-c6e3-4b4e-b103-75223b20836d",
+      "name": "Send a message",
+      "webhookId": "dced0354-159c-4383-af5b-5c34e2c95668",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "25YcJlzbYMYUFZsJ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appnxKRoswRmASLW7",
+          "mode": "list",
+          "cachedResultName": "n8n workflow",
+          "cachedResultUrl": "https://airtable.com/appnxKRoswRmASLW7"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblbbimvKjCZxKv7i",
+          "mode": "list",
+          "cachedResultName": "Generated Ad",
+          "cachedResultUrl": "https://airtable.com/appnxKRoswRmASLW7/tblbbimvKjCZxKv7i"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Create a record1').item.json.id }}",
+            "Status": "Approved"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Product Name",
+              "displayName": "Product Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Target Audience",
+              "displayName": "Target Audience",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Campaign Goal",
+              "displayName": "Campaign Goal",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Copy A",
+              "displayName": "Copy A",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Copy B",
+              "displayName": "Copy B",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Copy C",
+              "displayName": "Copy C",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Product Image",
+              "displayName": "Product Image",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Approved",
+                  "value": "Approved"
+                },
+                {
+                  "name": "Rejected",
+                  "value": "Rejected"
+                },
+                {
+                  "name": "In Progress",
+                  "value": "In Progress"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -224,
+        -432
+      ],
+      "id": "467d289e-7f86-446d-a56f-16c0d1c5a253",
+      "name": "Update record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "kTXbO9ygonc6jJhK",
+          "name": "Airtable Personal Access Token account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appnxKRoswRmASLW7",
+          "mode": "list",
+          "cachedResultName": "n8n workflow",
+          "cachedResultUrl": "https://airtable.com/appnxKRoswRmASLW7"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblbbimvKjCZxKv7i",
+          "mode": "list",
+          "cachedResultName": "Generated Ad",
+          "cachedResultUrl": "https://airtable.com/appnxKRoswRmASLW7/tblbbimvKjCZxKv7i"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Create a record1').item.json.id }}",
+            "Status": "Rejected"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Product Name",
+              "displayName": "Product Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Target Audience",
+              "displayName": "Target Audience",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Campaign Goal",
+              "displayName": "Campaign Goal",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Copy A",
+              "displayName": "Copy A",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Copy B",
+              "displayName": "Copy B",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Copy C",
+              "displayName": "Copy C",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Product Image",
+              "displayName": "Product Image",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Approved",
+                  "value": "Approved"
+                },
+                {
+                  "name": "Rejected",
+                  "value": "Rejected"
+                },
+                {
+                  "name": "In Progress",
+                  "value": "In Progress"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -464,
+        -144
+      ],
+      "id": "68fc6cde-581c-4787-bfd4-902bf1c5eeda",
+      "name": "Update record1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "kTXbO9ygonc6jJhK",
+          "name": "Airtable Personal Access Token account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -432,
+        -432
+      ],
+      "id": "f65e3521-da22-40f0-b098-8f14c68cf952",
+      "name": "Wait",
+      "webhookId": "e29d7bc1-cabd-48b9-8724-f95776bf9c38"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "sendAndWait",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C099C94TSE7",
+          "mode": "list",
+          "cachedResultName": "ad-campaign-team"
+        },
+        "message": "=📢 Ad Copy Generated – Ready for Review & Approval\n\t\t\t\nHi team,\n\nThe ad copy for our latest campaign has been successfully generated and is now ready for your feedback.\n\nHere is the generated ad copy:\n\nCopy A: {{ $json.fields['Copy A'] }}\n\nCopy B: {{ $json.fields['Copy B'] }}\n\nCopy C: {{ $json.fields['Copy C'] }}\n\nPlease choose an option below to approve or disapprove.\n\nYour quick response will help us stay on schedule for publishing.",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "buttonDisapprovalStyle": "primary"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        -960,
+        -288
+      ],
+      "id": "ab4fcea6-9969-4988-b584-13f4a2ae56bb",
+      "name": "Send message and wait for response",
+      "webhookId": "7ffab1e6-6366-4ff4-87c7-307485f7940f",
+      "notesInFlow": false,
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "mhx3dDQVSwqUOaKz",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.data.approved }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    },
+                    "id": "aa2a7a05-26cb-4783-b55c-be3a2d235e3d"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "742d36f2-9e22-4d0f-b9c2-10f45792530a",
+                    "leftValue": "={{ $json.data.approved }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "false",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -752,
+        -288
+      ],
+      "id": "7a4b5db7-4c4c-43ed-b8c0-6126a1e07c8f",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "content": "When Ad copy is rejected, Then Ad Copy will be regenerateed",
+        "height": 208,
+        "width": 352
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -528,
+        -192
+      ],
+      "typeVersion": 1,
+      "id": "bb24a24a-05bc-4637-9fca-cfdf9f9c26ee",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "Ad Campaign Team, submits Ad project for copy generation",
+        "height": 288,
+        "width": 384
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2480,
+        -592
+      ],
+      "typeVersion": 1,
+      "id": "e76d9291-befd-4129-a37a-dfe85e3d3115",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "Generated Ad Copy Table is updated, and a notification Email is sent to the Ad campaign team ",
+        "height": 240,
+        "width": 656
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1280,
+        -720
+      ],
+      "typeVersion": 1,
+      "id": "c4e7b2a8-0086-4f97-a5d4-f9a654ee87a8",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "Ad Capmpaign Team makes a Decision, either \"Accept\" or \"Decline\" Ad Copies generated",
+        "height": 256,
+        "width": 320
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1136,
+        -368
+      ],
+      "typeVersion": 1,
+      "id": "087ecd24-af8b-46f2-a7df-1927d09a1b4f",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v20.0/678394478693314/feed?access_token=EAAUPrCHATeEBPFicIqMR0P0AqRYZAmapqn1gAu1oIUtN3rP8eRXIKpt3sZBQoZCNJxBxhsAs1eEexiN65zFOKnmGxpSGZAcaG2IrhghGm3EZBWQqhTqZCrZAUnFwnmxwAvRFoAXcLX00cA31dJWqjZB7pCzfSR0VFTbomW8CDnVtwjCNsGX7GuY1keUOx0gpKWuQweq9e2NBPUT0924ftkb2OZAULuZBZAt1cSWcOB9mSVdpXIZD",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "message",
+              "value": "={{ $json.fields['Copy A'] }}"
+            },
+            {
+              "name": "link",
+              "value": "={{ $('Create a record').item.json.fields['Product Website'] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -16,
+        -432
+      ],
+      "id": "9f4b540c-7159-4f37-840f-8b633d946795",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "VNtX0ahEmDRqdqV8",
+          "name": "Bearer Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Update Generated Ad Table as \"Approved\" and Publish Ad\n\nNote: Page Access Token expires and needs to be regenerated periodically",
+        "height": 272,
+        "width": 512
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -288,
+        -528
+      ],
+      "typeVersion": 1,
+      "id": "7e3eff10-8a84-4852-b100-25d70da32785",
+      "name": "Sticky Note4"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Create a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a record": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create or update a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Create a record1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create or update a record": {
+      "main": [
+        []
+      ]
+    },
+    "Create a record1": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send message and wait for response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Update record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send message and wait for response": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update record1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update record1": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update record": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c630acb6-a696-4f33-b28d-d9e748c6476e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "499415c0a743ff61efbc4429e0964c3dc3e55082b404d81837b6c722d67e3bc5"
+  },
+  "id": "cXLvWy4VUxJ6QTlL",
+  "tags": []
+}
